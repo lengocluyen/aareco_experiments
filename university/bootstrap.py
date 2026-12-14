@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from random import Random
 from statistics import quantiles
 
-from .reproduce import apply_policy, check, selectors
+from .experiments import apply_policy, check, selectors
 
 
 def compare(passages, parents):

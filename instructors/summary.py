@@ -5,7 +5,7 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from university.reproduce import check, resource_pairs
+from university.experiments import check, resource_pairs
 
 
 HERE = Path(__file__).resolve().parent

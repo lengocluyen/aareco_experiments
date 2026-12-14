@@ -1,6 +1,6 @@
 # Moodle pilot
 
-Run `python pilot/reproduce.py` from the repository root with Python 3.11 or later. It uses the standard library, reads [pilot.json](pilot.json) and prints the Moodle results from Sections 5.1–5.3. A mismatch with the checked results raises an error.
+Run `python pilot/experiments.py` from the repository root with Python 3.11 or later. It uses the standard library, reads [pilot.json](pilot.json) and prints the Moodle results from Sections 5.1–5.3. A mismatch with the checked results raises an error.
 
 ## What the records contain
 

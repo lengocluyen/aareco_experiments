@@ -13,7 +13,7 @@ In *Graph Basics*, the selector proposed **Mathematical modeling**. The referenc
 Use Python 3.11 or later. Run the following command at the repository root. The default analysis runs offline with the Python standard library and archived model decisions.
 
 ```sh
-python reproduce.py
+python experiments.py
 ```
 
 The script prints the scores and confidence intervals, checks them against the paper's results and exits with an error on a discrepancy. A successful run ends with `All offline checks passed.` You can also [rerun the BM25 rankings](retrieval/README.md) from the two pinned source archives.

@@ -1,7 +1,7 @@
 """Reproduce the paper's main comparisons offline with Python 3.11+."""
 
-from pilot.reproduce import reproduce as pilot_results
-from university import reproduce as university
+from pilot.experiments import reproduce as pilot_results
+from university import experiments as university
 from university.bootstrap import compare
 from instructors.summary import summarize
 

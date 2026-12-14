@@ -14,4 +14,4 @@ The two totals of 29 answer different questions. One counts endorsed pairs absen
 
 [decisions.json](decisions.json) records unanimous endorsements and the replacement categories among the 45 endorsed associations. In 34 cases, instructors agreed on a specific child. The recommended child was outside the top five in 23 cases and retrieved but unselected in 11. Seven cases favored the parent alone and four had no agreed replacement.
 
-Run `python reproduce.py` from the repository root. [The summary check](summary.py) reconstructs the lost pairs from the university predictions and checks the aggregate groups against the resulting lists. Individual forms and names are excluded. The aggregate data support descriptive counts, not a new independent rating of the resources.
+Run `python experiments.py` from the repository root. [The summary check](summary.py) reconstructs the lost pairs from the university predictions and checks the aggregate groups against the resulting lists. Individual forms and names are excluded. The aggregate data support descriptive counts, not a new independent rating of the resources.

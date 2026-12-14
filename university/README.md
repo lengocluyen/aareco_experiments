@@ -1,6 +1,6 @@
 # University corpus
 
-From the repository root, run `python university/reproduce.py` with Python 3.11 or later. This standard-library replay prints the retrieval curves, passage scores and resource-level comparisons. It raises an error if they differ from the study's archived results. It starts from recorded rankings and decisions, so it requires no model weights, API keys or network connection.
+From the repository root, run `python university/experiments.py` with Python 3.11 or later. This standard-library replay prints the retrieval curves, passage scores and resource-level comparisons. It raises an error if they differ from the study's archived results. It starts from recorded rankings and decisions, so it requires no model weights, API keys or network connection.
 
 ## Inputs
 
