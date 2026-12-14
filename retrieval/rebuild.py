@@ -1,4 +1,4 @@
-"""Rebuild Figure 3's four BM25 rankings using the pinned upstream archives."""
+"""Rebuild the four BM25 rankings using the pinned upstream archives."""
 
 import argparse
 import hashlib

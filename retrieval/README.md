@@ -1,6 +1,6 @@
 # Rebuild the BM25 rankings
 
-This optional check reconstructs the inputs to Figure 3 from two public snapshots. Download the [Moodle pilot ZIP](https://codeload.github.com/WailOuaret/moodle-competency-alignment-mvp/zip/a215426597790441aeb40490ee356550b347ed7f) and [university corpus ZIP](https://codeload.github.com/lengocluyen/competency-tagging/zip/ac08c5ab1b3ffcd00c7a445c24d1b2eace568023). Keep the original ZIPs outside the repository. The script verifies both SHA-256 digests before importing the pilot's retrieval code.
+This optional check rebuilds the four BM25 rankings from two public archives. Download the [Moodle pilot ZIP](https://codeload.github.com/WailOuaret/moodle-competency-alignment-mvp/zip/a215426597790441aeb40490ee356550b347ed7f) and [university corpus ZIP](https://codeload.github.com/lengocluyen/competency-tagging/zip/ac08c5ab1b3ffcd00c7a445c24d1b2eace568023). Keep the original ZIPs outside the repository. The script verifies both SHA-256 digests before importing the pilot's retrieval code.
 
 Use Python 3.11 or later. From the repository root, substitute the local paths to the archives.
 

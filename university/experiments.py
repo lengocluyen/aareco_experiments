@@ -85,7 +85,7 @@ def expand(labels, parents):
 
 
 def coverage(rows, expected):
-    print("Figure 3 | Reference links retrieved at ranks 1 through 10 (out of 352)")
+    print("BM25 retrieval | Reference links retrieved at ranks 1 through 10 (out of 352)")
     for condition in ("original", "stop_only", "alias_only", "revised"):
         counts = [
             sum(len(set(row["gold"]).intersection(row["rankings"][condition][:k])) for row in rows)
@@ -163,7 +163,7 @@ def f1(predicted, reference):
 
 
 def resource_scores(rows, parents, expected):
-    print("\nFigure 4 | Resource-level F1 and lost resource-objective pairs")
+    print("\nResource availability | Resource-level F1 and lost resource-objective pairs")
     print(f"{'Run':18} {'Policy':12} Direct Expanded  Supported Other  Resources off all lists")
     gold = defaultdict(set)
     runs = {run: defaultdict(set) for run in rows[0]["predictions"]}

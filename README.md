@@ -34,13 +34,13 @@ At least two of three instructors said they would use the resource for the objec
 
 ## Study data and methods
 
-| Paper | Evidence and code |
+| Experiment | Evidence and code |
 |---|---|
-| Figures 1–2 | [Graph Basics record](university/README.md) and [alignment workflow](https://github.com/WailOuaret/moodle-competency-alignment-mvp#overview) |
-| Table 2 and Figures 3–4 | [University data and scoring](university/README.md) with full top-ten rankings, reference IDs and validated predictions |
-| Sections 5.1–5.2 | [Paired course bootstrap](university/bootstrap.py) using 10,000 resamples of 26 courses, seed 2027 |
-| Section 5.2 | [Instructor evaluation](instructors/README.md) with aggregate counts and replacement choices |
-| Table 3 and Section 5.3 | [Moodle pilot](pilot/README.md) with 35 passages in two synthetic courses and the quoted fields for 78 quiz proposals |
+| Worked example | [Graph Basics record](university/README.md) and [alignment workflow](https://github.com/WailOuaret/moodle-competency-alignment-mvp#overview) |
+| Competency selection and resource availability | [University data and scoring](university/README.md) with full top-ten rankings, reference IDs and validated predictions |
+| Confidence intervals | [Paired course bootstrap](university/bootstrap.py) using 10,000 resamples of 26 courses, seed 2027 |
+| Instructor judgments | [Instructor evaluation](instructors/README.md) with aggregate counts and replacement choices |
+| Quotation analysis | [Moodle pilot](pilot/README.md) with 35 passages in two synthetic courses and the quoted fields for 78 quiz proposals |
 
 The course materials informed retrieval development. Within 24 of 26 courses the labeled passages shared a reference set. The comparisons describe this corpus. The university replay pools counts for each bootstrap draw and uses identical draws across methods. Matching the number of children per passage evaluates which children each method selects, conditional on the model's count.
 
@@ -57,4 +57,4 @@ The course materials informed retrieval development. Within 24 of 26 courses the
 
 The model receives the five highest-ranked candidates and may abstain or propose up to three links. The original validator checks the candidate IDs and verbatim quotations. This package scores the recorded outputs. It makes no new model requests.
 
-The [university corpus](https://github.com/lengocluyen/competency-tagging/tree/ac08c5ab1b3ffcd00c7a445c24d1b2eace568023) supplies the course passages and reference labels. The [version of AARECO used in the experiments](https://github.com/WailOuaret/moodle-competency-alignment-mvp/tree/a215426597790441aeb40490ee356550b347ed7f) provides the competency profiles, prompts, validation logic and pilot data. The [earlier AIED 2026 study](https://doi.org/10.1007/978-3-032-29744-0_41) describes the underlying alignment approach.
+The [university corpus](https://github.com/lengocluyen/competency-tagging/tree/ac08c5ab1b3ffcd00c7a445c24d1b2eace568023) supplies the course passages and reference labels. The [version of AARECO used in the experiments](https://github.com/WailOuaret/moodle-competency-alignment-mvp/tree/a215426597790441aeb40490ee356550b347ed7f) provides the competency profiles, prompts, validation logic and pilot data.
