@@ -1,4 +1,4 @@
-"""Rebuild the four BM25 rankings using the pinned upstream archives."""
+"""Rebuild the four BM25 rankings from the bundled code and a local university corpus archive."""
 
 import argparse
 import hashlib
@@ -9,11 +9,11 @@ from importlib.metadata import version
 from pathlib import Path
 
 
-PILOT = "moodle-competency-alignment-mvp-a215426597790441aeb40490ee356550b347ed7f"
-CORPUS = "competency-tagging-ac08c5ab1b3ffcd00c7a445c24d1b2eace568023"
-PILOT_HASH = "bd036da690ed2541d4b43961acd79481b4f7449e008597b3939d1e3a59eebb78"
+ROOT = Path(__file__).resolve().parents[1]
+IMPLEMENTATION = ROOT / "aareco"
+CATALOGUE = IMPLEMENTATION / "data" / "processed" / "competencies_catalogue.jsonl"
+LEDGER = ROOT / "university" / "passages.jsonl"
 CORPUS_HASH = "d89c87de73f75106c7cea7fd01f9421a8345990ca0209e459921119cb6d1bb03"
-LEDGER = Path(__file__).resolve().parents[1] / "university" / "passages.jsonl"
 
 
 def verify_archive(path, expected):
@@ -24,11 +24,16 @@ def verify_archive(path, expected):
 
 
 def read_queries(archive, loader):
-    directory = zipfile.Path(archive, f"{CORPUS}/data/resources_fragments/")
+    fragments = sorted(
+        member for member in archive.namelist()
+        if ("/" + member).rpartition("/")[0].endswith("/data/resources_fragments")
+        and member.endswith("_fragments.jsonl")
+    )
+    if len(fragments) != 26:
+        raise ValueError("Expected 26 course fragment files in the university archive.")
     queries = []
-    for path in sorted(directory.iterdir(), key=lambda item: item.name):
-        if not path.name.endswith("_fragments.jsonl"):
-            continue
+    for member in fragments:
+        path = zipfile.Path(archive, member)
         rows, _ = loader(path)
         for row in rows:
             course = row.get("uv_id") or path.name.split("_")[0]
@@ -45,22 +50,17 @@ def read_queries(archive, loader):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pilot", type=Path, required=True, help="Moodle pilot ZIP")
     parser.add_argument("--corpus", type=Path, required=True, help="University corpus ZIP")
     args = parser.parse_args()
-    verify_archive(args.pilot, PILOT_HASH)
     verify_archive(args.corpus, CORPUS_HASH)
     if version("rank-bm25") != "0.2.2":
         raise ValueError("Install rank-bm25==0.2.2 to reproduce the archived rankings.")
 
-    # Import the original profile adapter, tokenizer and ranker only after checking both ZIPs.
-    root = args.pilot.resolve() / PILOT
-    sys.path[:0] = [str(root), str(root / "src")]
+    sys.path[:0] = [str(IMPLEMENTATION), str(IMPLEMENTATION / "src")]
     import scaling_checks as native
 
-    with zipfile.ZipFile(args.pilot) as pilot, zipfile.ZipFile(args.corpus) as corpus:
-        records = pilot.read(f"{PILOT}/data/processed/competencies_utc.jsonl")
-        catalogue = [json.loads(line) for line in records.splitlines() if line.strip()]
+    catalogue = native.load_jsonl(CATALOGUE)
+    with zipfile.ZipFile(args.corpus) as corpus:
         queries = read_queries(corpus, native.load_jsonl_lenient)
 
     with LEDGER.open(encoding="utf-8") as stream:
@@ -72,7 +72,7 @@ def main():
 
     for condition in ("original", "stop_only", "alias_only", "revised"):
         aliases = condition in ("alias_only", "revised")
-        profiles = native.framework_from_utc(catalogue, include_aliases=aliases)
+        profiles = native.framework_from_catalogue(catalogue, include_aliases=aliases)
         inputs = queries
         if condition in ("stop_only", "revised"):
             profiles, inputs = native.apply_stopwords(profiles, queries, native.DIAGNOSTIC_STOPWORDS)

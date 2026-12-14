@@ -1,14 +1,14 @@
-# Rebuild the BM25 rankings
+# Check the BM25 rankings
 
-This optional check rebuilds the four BM25 rankings from two public archives. Download the [Moodle pilot ZIP](https://codeload.github.com/WailOuaret/moodle-competency-alignment-mvp/zip/a215426597790441aeb40490ee356550b347ed7f) and [university corpus ZIP](https://codeload.github.com/lengocluyen/competency-tagging/zip/ac08c5ab1b3ffcd00c7a445c24d1b2eace568023). Keep the original ZIPs outside the repository. The script verifies both SHA-256 digests before importing the pilot's retrieval code.
+Run `python experiments.py` from the repository root to score the archived rankings. To recompute them from course text, the optional check below also requires the original university corpus ZIP. The archive is excluded from this review copy. The script verifies its SHA-256 digest and reads the 26 course files directly from the ZIP.
 
-Use Python 3.11 or later. From the repository root, substitute the local paths to the archives.
+With Python 3.11 or later, substitute the path to your local archive.
 
 ```sh
 python -m pip install rank-bm25==0.2.2 numpy python-dotenv
-python retrieval/rebuild.py --pilot /path/to/pilot.zip --corpus /path/to/corpus.zip
+python retrieval/rebuild.py --corpus /path/to/corpus.zip
 ```
 
-The corpus supplies the passage text, section title and course identifier. The pilot supplies 22 profiles, the tokenizer and the bilingual stop-word list. The alias condition adds the catalogue's `aliases_fr` and `aliases_en` fields to each profile. Filtering removes stop words from profiles and queries. The revised condition combines both changes.
+The [bundled implementation](../aareco/scaling_checks.py) uses the [22 competency profiles](../aareco/data/processed/competencies_catalogue.jsonl), passage text, section titles and course identifiers. The four conditions use the original ranking, stop-word filtering, French and English aliases, or both changes. Filtering applies to both queries and profiles.
 
-Each condition must reproduce all 432 ordered top-ten lists in [the university ledger](../university/passages.jsonl). The first five candidates were offered to the selectors. The check runs locally, reads no reference labels for ranking and makes no model calls. The original run used NumPy 2.5.3.
+The check compares 432 ordered lists of ten candidates per condition against the [archived rankings](../university/passages.jsonl). Each selector received the first five candidates. The check runs locally without model calls or reference labels for ranking. The original run used NumPy 2.5.3.

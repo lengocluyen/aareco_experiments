@@ -8,7 +8,7 @@ From the repository root, run `python university/experiments.py` with Python 3.1
 - [parents.json](parents.json) maps the 17 child IDs to their five top-level objectives. A null value denotes a root.
 - [expected.json](expected.json) records the archived reference values for verification. The coverage arrays give correct retrieval counts for ranks 1–10. Each passage array gives the true-positive count and three prediction totals in policy order. Each resource row records direct F1, expanded F1, lost pairs supported by the expanded reference and lost pairs absent from it.
 
-The course references and hierarchy come from the [pinned university corpus](https://github.com/lengocluyen/competency-tagging/tree/ac08c5ab1b3ffcd00c7a445c24d1b2eace568023). The extraction checked the 26 reference file hashes against the study manifest and repaired trailing commas in 16 AI14 records. Only identifiers and outcome status are included here. The original course text, responses and quoted evidence are outside this replay.
+The course references and hierarchy come from the original university corpus. The extraction checked the 26 reference file hashes against the study manifest and repaired trailing commas in 16 AI14 records. Only identifiers and outcome status are included here. The original course text, responses and quoted evidence are outside this replay.
 
 ## Reading the results
 

@@ -1,6 +1,6 @@
 # AARECO · Competency tagging and resource availability
 
-**[AARECO implementation](https://github.com/WailOuaret/moodle-competency-alignment-mvp)** · [Setup and demo guide](https://github.com/WailOuaret/moodle-competency-alignment-mvp/blob/main/GUIDE.md) · [Reproduce the results](#reproduce-the-results)
+**[AARECO implementation](aareco/)** · [Setup and demo guide](aareco/GUIDE.md) · [Reproduce the results](#reproduce-the-results)
 
 AARECO proposes competency links for Moodle resources and shows teachers the passages supporting each proposal. The implementation includes the alignment code and the teacher review interface.
 
@@ -16,7 +16,7 @@ Use Python 3.11 or later. Run the following command at the repository root. The 
 python experiments.py
 ```
 
-The script prints the scores and confidence intervals, checks them against the paper's results and exits with an error on a discrepancy. A successful run ends with `All offline checks passed.` You can also [rerun the BM25 rankings](retrieval/README.md) from the two pinned source archives.
+The script prints the scores and confidence intervals, checks them against the paper's results and exits with an error on a discrepancy. A successful run ends with `All offline checks passed.` You can also [rerun the BM25 rankings](retrieval/README.md) with the bundled implementation and a local university corpus archive.
 
 ## Main findings
 
@@ -36,7 +36,7 @@ At least two of three instructors said they would use the resource for the objec
 
 | Experiment | Evidence and code |
 |---|---|
-| Worked example | [Graph Basics record](university/README.md) and [alignment workflow](https://github.com/WailOuaret/moodle-competency-alignment-mvp#overview) |
+| Worked example | [Graph Basics record](university/README.md) and [alignment workflow](aareco/README.md#overview) |
 | Competency selection and resource availability | [University data and scoring](university/README.md) with full top-ten rankings, reference IDs and validated predictions |
 | Confidence intervals | [Paired course bootstrap](university/bootstrap.py) using 10,000 resamples of 26 courses, seed 2027 |
 | Instructor judgments | [Instructor evaluation](instructors/README.md) with aggregate counts and replacement choices |
@@ -57,4 +57,8 @@ The course materials informed retrieval development. Within 24 of 26 courses the
 
 The model receives the five highest-ranked candidates and may abstain or propose up to three links. The original validator checks the candidate IDs and verbatim quotations. This package scores the recorded outputs. It makes no new model requests.
 
-The [university corpus](https://github.com/lengocluyen/competency-tagging/tree/ac08c5ab1b3ffcd00c7a445c24d1b2eace568023) supplies the course passages and reference labels. The [version of AARECO used in the experiments](https://github.com/WailOuaret/moodle-competency-alignment-mvp/tree/a215426597790441aeb40490ee356550b347ed7f) provides the competency profiles, prompts, validation logic and pilot data.
+### Implementation and data
+
+The [AARECO source code](aareco/src/moodle_competency/) includes retrieval, competency selection, quotation checks and hierarchical review. The [setup guide](aareco/GUIDE.md) explains how to open the two-course Moodle demonstration. It uses stored predictions and runs without an API key.
+
+This review copy omits author names, affiliations and external repository links. It includes the [competency catalogue](aareco/data/processed/competencies_catalogue.jsonl), [Moodle pilot](aareco/data/processed/) and the [university evaluation records](university/README.md). The original university course text is excluded. It is only needed to reconstruct the BM25 rankings from scratch.

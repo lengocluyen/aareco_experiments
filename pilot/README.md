@@ -17,6 +17,6 @@ Each passage records its reference labels, five BM25 candidates in rank order an
 
 ## Provenance and scope
 
-The references, ranked lists, course structure and original Gemini and Mistral selections come from the [pinned Moodle pilot](https://github.com/WailOuaret/moodle-competency-alignment-mvp/tree/a215426597790441aeb40490ee356550b347ed7f). Qwen3.5-4B, Nemotron 3.5 Super VL, Muse Ember 1.1 and Gemma 4 31B used the same archived shortlists. For each proposal, the field categories were derived by locating the quoted spans in the original quiz item and taking the union of the fields they overlapped. This package replays scoring from those categories and model selections. It omits question text, answer keys and raw responses.
+The references, ranked lists, course structure and original Gemini and Mistral selections come from the [bundled Moodle pilot](../aareco/GUIDE.md). Qwen3.5-4B, Nemotron 3.5 Super VL, Muse Ember 1.1 and Gemma 4 31B used the same archived shortlists. For each proposal, the field categories were derived by locating the quoted spans in the original quiz item and taking the union of the fields they overlapped. This package replays scoring from those categories and model selections. It omits question text, answer keys and raw responses.
 
 One researcher reviewed the AI-assisted reference labels and rated the Gemini quotations. The keyed answer appeared first in every quiz item, so answer position and correctness cannot be separated in this pilot.
