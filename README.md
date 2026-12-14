@@ -18,6 +18,8 @@ python experiments.py
 
 The script prints the scores and confidence intervals, checks them against the paper's results and exits with an error on a discrepancy. A successful run ends with `All offline checks passed.` You can also [rerun the BM25 rankings](retrieval/README.md) with the bundled implementation and a local university corpus archive.
 
+To reproduce **Table 2** alone, run `python -m university.bootstrap`. This checks [all 16 comparisons](university/table2.csv) in manuscript order, including both micro-F1 scores, the signed difference and its paired 95% confidence interval. The [reproduction guide](university/README.md#reproduce-table-2) explains each panel and how to export the results from the passage records.
+
 ## Main findings
 
 Across 432 passages from 26 university courses, revised BM25 retrieved 315 of 352 reference links in the top five, up from 205. With [passage text alone](retrieval/README.md), recall@5 rose from 208/352 (59.1%) to 312/352 (88.6%). The passage-only experiment evaluated retrieval. All four university selectors received candidates retrieved with section titles and course IDs.
@@ -48,7 +50,7 @@ Of the 53 lost pairs for revised Muse Ember, 18 were supported by the expanded r
 | Worked example | [Graph Basics record](university/README.md) and [alignment workflow](aareco/README.md#overview) |
 | Retrieval with and without metadata | [BM25 comparison](retrieval/README.md) with both sets of passage-only shortlists |
 | Competency selection and resource availability | [University data and scoring](university/README.md) with full top-ten rankings, reference IDs and validated predictions |
-| Confidence intervals | [Paired course bootstrap](university/bootstrap.py) using 10,000 resamples of 26 courses, seed 2027 |
+| Table 2 and confidence intervals | [Paired course bootstrap](university/bootstrap.py) using 10,000 resamples of 26 courses, seed 2027 |
 | Instructor judgments | [Instructor evaluation](instructors/README.md) with aggregate counts and replacement choices |
 | Quotation analysis | [Moodle pilot](pilot/README.md) with 35 passages in two synthetic courses and the quoted fields for 78 quiz proposals |
 

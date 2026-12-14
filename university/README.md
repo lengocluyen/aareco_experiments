@@ -12,16 +12,37 @@ The course references and hierarchy come from the original university corpus. Th
 
 ## Result tables
 
-Run `python experiments.py` from the repository root to verify the four tables, including the paired intervals. The replay scores all 432 passages in each of the eight runs.
+Run `python experiments.py` from the repository root to verify the five tables, including the paired intervals. The replay scores all 432 passages in each of the eight runs.
 
 | File | Contents |
 |---|---|
+| [Table 2](table2.csv) | All 16 passage-level comparisons in manuscript order, with paired 95% confidence intervals for the differences |
 | [Passage scores](passage_metrics.csv) | Direct micro-precision, recall, F1, selection rates and validation outcomes |
 | [Resource scores](resource_metrics.csv) | Direct and ancestor-expanded scores, lost pairs and resources absent from all lists |
 | [Original vs revised BM25](original_vs_revised.csv) | Change in passage F1, paired 95% intervals and sources of changes in true positives |
 | [Matched child selections](matched_children.csv) | Each model compared with BM25 selecting the same number of children per passage |
 
-`retain` keeps all links, `drop_paired` removes a parent assigned alongside its own child and `drop_all` removes every parent. Confidence intervals use 10,000 paired resamples of the 26 courses with seed 2027. Each draw pools the counts before computing F1.
+`retain` keeps all links, `drop_paired` removes a parent assigned alongside its own child and `drop_all` removes every parent.
+
+## Reproduce Table 2
+
+Run `python -m university.bootstrap` from the repository root to recompute the 16 rows and check them against [table2.csv](table2.csv). To generate the same CSV directly from [passages.jsonl](passages.jsonl) and [parents.json](parents.json) without reading the saved scores, choose a new output filename.
+
+```sh
+python -m university.bootstrap --output table2_recomputed.csv
+```
+
+| Panel | Rows | Baseline | Method |
+|---|---:|---|---|
+| (a) Ranking | 8 | Original BM25 | Revised BM25 with the same selection rule, retaining all links |
+| (b) First child | 4 | Highest-ranked child on the revised shortlist | All links selected by the LLM on that shortlist |
+| (c) Matched child counts | 4 | First *n* children in revised BM25 order | The *n* children selected by the LLM on the same passage |
+
+In (c), *n* varies by model and passage. If the model selects no child, both sides return an empty set. All passages contribute to the pooled counts.
+
+Each row reports direct micro-F1 for the baseline and the method. We compute `delta_f1` as method minus baseline before rounding to three decimals. The interval bounds `lower_95` and `upper_95` apply to this difference.
+
+The [bootstrap script](bootstrap.py) sorts the 26 course IDs and uses Python's `Random(2027)` to draw 26 courses with replacement 10,000 times. All methods use the same draw. Each occurrence of a course contributes all of its passages. For each method we divide twice the pooled true positives by the sum of predicted and reference link counts. The interval uses the 2.5th and 97.5th percentiles of the paired differences, with linear interpolation at `(N - 1) * p`.
 
 ## Reading the results
 

@@ -1,0 +1,17 @@
+panel,selector,baseline,method,baseline_f1,method_f1,delta_f1,lower_95,upper_95
+a,"BM25, first",Original BM25,Revised BM25,0.097,0.472,0.375,0.302,0.448
+a,"BM25, first three",Original BM25,Revised BM25,0.199,0.351,0.152,0.115,0.188
+a,"BM25, first-child",Original BM25,Revised BM25,0.388,0.531,0.142,0.083,0.203
+a,"BM25, Qwen link count",Original BM25,Revised BM25,0.155,0.380,0.225,0.162,0.293
+a,Muse Ember 1.1,Original BM25,Revised BM25,0.383,0.575,0.192,0.135,0.252
+a,Gemma 4 31B,Original BM25,Revised BM25,0.347,0.499,0.152,0.103,0.203
+a,Nemotron 3.5 Super VL,Original BM25,Revised BM25,0.383,0.550,0.167,0.127,0.213
+a,Qwen3.5-4B,Original BM25,Revised BM25,0.286,0.344,0.058,-0.004,0.118
+b,Muse Ember 1.1,BM25 first-child,LLM (all links),0.531,0.575,0.044,-0.006,0.099
+b,Gemma 4 31B,BM25 first-child,LLM (all links),0.531,0.499,-0.031,-0.084,0.022
+b,Nemotron 3.5 Super VL,BM25 first-child,LLM (all links),0.531,0.550,0.020,-0.026,0.070
+b,Qwen3.5-4B,BM25 first-child,LLM (all links),0.531,0.344,-0.187,-0.269,-0.103
+c,Muse Ember 1.1,BM25 (matched children),LLM (children only),0.566,0.642,0.076,0.048,0.110
+c,Gemma 4 31B,BM25 (matched children),LLM (children only),0.535,0.610,0.075,0.052,0.103
+c,Nemotron 3.5 Super VL,BM25 (matched children),LLM (children only),0.542,0.614,0.072,0.047,0.101
+c,Qwen3.5-4B,BM25 (matched children),LLM (children only),0.361,0.419,0.057,0.013,0.105
