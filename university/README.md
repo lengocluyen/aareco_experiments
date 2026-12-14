@@ -6,19 +6,32 @@ From the repository root, run `python university/experiments.py` with Python 3.1
 
 - [passages.jsonl](passages.jsonl) contains one row per passage. Each row has a course-qualified `fragment_id`, a `course_id`, a course-local `resource_id`, direct reference IDs in `gold`, ranked IDs in `rankings` and delivered IDs in `predictions`. Group resources by **both course and resource ID**. The 432 passages span 430 resources in 26 courses. The 85 passages with empty reference sets remain in the precision denominator whenever a method returns a link.
 - [parents.json](parents.json) maps the 17 child IDs to their five top-level objectives. A null value denotes a root.
-- [expected.json](expected.json) records the archived reference values for verification. The coverage arrays give correct retrieval counts for ranks 1–10. Each passage array gives the true-positive count and three prediction totals in policy order. Each resource row records direct F1, expanded F1, lost pairs supported by the expanded reference and lost pairs absent from it.
+- [expected.json](expected.json) records retrieval counts for ranks 1–10 and lexical baseline counts. Each baseline array gives the true-positive count and prediction totals for retaining all links, removing paired parents and removing all parents, in that order.
 
 The course references and hierarchy come from the original university corpus. The extraction checked the 26 reference file hashes against the study manifest and repaired trailing commas in 16 AI14 records. Only identifiers and outcome status are included here. The original course text, responses and quoted evidence are outside this replay.
 
+## Result tables
+
+Run `python experiments.py` from the repository root to verify the four tables, including the paired intervals. The replay scores all 432 passages in each of the eight runs.
+
+| File | Contents |
+|---|---|
+| [Passage scores](passage_metrics.csv) | Direct micro-precision, recall, F1, selection rates and validation outcomes |
+| [Resource scores](resource_metrics.csv) | Direct and ancestor-expanded scores, lost pairs and resources absent from all lists |
+| [Original vs revised BM25](original_vs_revised.csv) | Change in passage F1, paired 95% intervals and sources of changes in true positives |
+| [Matched child selections](matched_children.csv) | Each model compared with BM25 selecting the same number of children per passage |
+
+`retain` keeps all links, `drop_paired` removes a parent assigned alongside its own child and `drop_all` removes every parent. Confidence intervals use 10,000 paired resamples of the 26 courses with seed 2027. Each draw pools the counts before computing F1.
+
 ## Reading the results
 
-**BM25 retrieval.** Each ranking retains ten BM25 candidates. `stop_only` and `alias_only` isolate the two changes. `revised` combines them. Recall at each rank is computed over 352 passage–competency reference pairs. The original and revised top five cover 205 and 315 pairs, respectively.
+**BM25 retrieval.** Each ranking retains ten BM25 candidates. `stop_only` and `alias_only` isolate the two changes. `revised` combines them. The original and revised top five cover 205 and 315 of 352 reference pairs. The revised ranking adds 112 reference pairs and displaces two. Gemma selected 98 of these newly available pairs, Muse Ember 87, Nemotron 81 and Qwen 41. The [passage-only experiment](../retrieval/README.md) separately tests the effect of excluding section titles and course IDs from queries.
 
-**Table 2.** All selection methods use the first five candidates. The `first_child` baseline abstains if none is a child. The `qwen_count` control takes as many top-ranked labels as Qwen selected on each passage. The `qwen_children` and `ember_children` controls match only the number of child selections, taking children in rank order. These comparisons condition on each model's count.
+**Competency selection.** All selectors see the same five candidates for a given passage and ranking. The `first_child` baseline abstains if none is a child. The `qwen_count` control takes as many top-ranked labels as Qwen selected. Each `*_children` control takes the first children in rank order, matching the corresponding model's child count on that passage.
 
-The original and revised selections use Qwen3.5-4B and Muse Ember 1.1. Gemma 4 31B and Nemotron 3.5 Super VL use revised retrieval. A model's empty list contributes zero delivered links. The optional `validation_failed` field identifies runs that exhausted validation attempts: 23 original and 19 revised Qwen outcomes, 3 Gemma and 16 Nemotron. The other empty predictions are abstentions.
+**Model outcomes.** All four selectors used both rankings. Gemma and Nemotron used the same recorded provider routes and prompt template across rankings, with temperature 0, seed 42, JSON responses, reasoning disabled and a 2,048-token output limit. Each passage contributes one final outcome per run. The optional `validation_failed` list identifies runs that exhausted their validation attempts. Other empty predictions are abstentions. Both yield zero links. The response counts in the passage table precede parent removal.
 
-**Resource availability.** For passage scores, apply each policy separately to each passage. For resource scores, first pool direct links by resource. Retain all links, remove a parent paired with its own child, or remove all parents. Expand the resulting assignments and the reference sets with their ancestors. A lost pair is a resource and objective present before editing but absent after editing. A resource disappears completely if it loses every listing.
+**Resource availability.** Passage scores apply each policy separately to each passage. Resource scores first pool direct links by resource. We expand both the retained assignments and the references with their ancestors. A lost pair is a resource and objective present before editing but absent afterward. The column `in_expanded_reference` counts lost pairs supported by the expanded reference. The column `off_every_list` counts distinct resources that lose every listing.
 
 With revised Muse Ember predictions, removing every parent loses 53 pairs across 52 resources. Of those resources, 32 disappear from all lists. The paper's 29 of 45 concerns the subset endorsed by instructors. The scoring data have no instructor ratings.
 

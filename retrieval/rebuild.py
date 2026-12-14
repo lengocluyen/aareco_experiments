@@ -1,4 +1,4 @@
-"""Rebuild the four BM25 rankings from the bundled code and a local university corpus archive."""
+"""Check BM25 rankings with and without metadata against a local university archive."""
 
 import argparse
 import hashlib
@@ -48,9 +48,26 @@ def read_queries(archive, loader):
     return queries
 
 
+def rankings(native, catalogue, queries, condition):
+    profiles = native.framework_from_catalogue(
+        catalogue, include_aliases=condition in ("alias_only", "revised")
+    )
+    if condition in ("stop_only", "revised"):
+        profiles, queries = native.apply_stopwords(profiles, queries, native.DIAGNOSTIC_STOPWORDS)
+    ranker = native.BM25CompetencyRetriever(profiles)
+    for query in queries:
+        candidates = ranker.retrieve(query, top_k=10)["candidates"]
+        yield query["fragment_id"], [candidate["idnumber"] for candidate in candidates]
+
+
 def main():
+    sys.path.insert(0, str(ROOT))
+    from retrieval.passage_only import SHORTLISTS, VARIANTS, read_shortlists
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--corpus", type=Path, required=True, help="University corpus ZIP")
+    parser.add_argument("--write-passage-only", action="store_true",
+                        help="Create the missing passage-only ledger instead of checking it.")
     args = parser.parse_args()
     verify_archive(args.corpus, CORPUS_HASH)
     if version("rank-bm25") != "0.2.2":
@@ -71,19 +88,27 @@ def main():
         raise ValueError("Passage IDs differ from the replication ledger.")
 
     for condition in ("original", "stop_only", "alias_only", "revised"):
-        aliases = condition in ("alias_only", "revised")
-        profiles = native.framework_from_catalogue(catalogue, include_aliases=aliases)
-        inputs = queries
-        if condition in ("stop_only", "revised"):
-            profiles, inputs = native.apply_stopwords(profiles, queries, native.DIAGNOSTIC_STOPWORDS)
-        ranker = native.BM25CompetencyRetriever(profiles)
-        for query in inputs:
-            fid = query["fragment_id"]
-            candidates = ranker.retrieve(query, top_k=10)["candidates"]
-            actual = [candidate["idnumber"] for candidate in candidates]
+        for fid, actual in rankings(native, catalogue, queries, condition):
             if actual != expected[fid][condition]:
                 raise ValueError(f"{condition} {fid}: different top ten, found {actual}")
-        print(f"{condition}: verified all {len(inputs)} ordered top-ten lists")
+        print(f"{condition}: verified all {len(queries)} ordered top-ten lists")
+
+    text_only = [dict(q, title="", course_fullname="") for q in queries]
+    rebuilt = {fid: {} for fid in expected}
+    for condition in VARIANTS:
+        for fid, ordered in rankings(native, catalogue, text_only, condition):
+            rebuilt[fid][condition] = ordered[:5]
+    if args.write_passage_only:
+        with SHORTLISTS.open("x", encoding="utf-8", newline="\n") as out:
+            for fid in sorted(rebuilt):
+                row = {"fragment_id": fid, "rankings": rebuilt[fid]}
+                print(json.dumps(row, separators=(",", ":")), file=out)
+
+    saved = read_shortlists(expected, {c["competency_id"] for c in catalogue})
+    for fid, pair in rebuilt.items():
+        if pair != saved[fid]:
+            raise ValueError(f"Different passage-only shortlist for {fid}")
+    print(f"Passage only: verified both ordered top-five lists for all {len(rebuilt)} passages")
 
 
 if __name__ == "__main__":
