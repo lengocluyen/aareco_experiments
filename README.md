@@ -1,8 +1,8 @@
 # AARECO · Competency tagging and resource availability
 
-**[AARECO implementation by Wail Ouaret](https://github.com/WailOuaret/moodle-competency-alignment-mvp)** · [Setup and demo guide](https://github.com/WailOuaret/moodle-competency-alignment-mvp/blob/main/GUIDE.md) · [Reproduce the results](#reproduce-the-results)
+**[AARECO implementation](https://github.com/WailOuaret/moodle-competency-alignment-mvp)** · [Setup and demo guide](https://github.com/WailOuaret/moodle-competency-alignment-mvp/blob/main/GUIDE.md) · [Reproduce the results](#reproduce-the-results)
 
-AARECO proposes competency links for Moodle resources and shows teachers the passages supporting each proposal. Wail Ouaret's repository contains the alignment code and review interface.
+AARECO proposes competency links for Moodle resources and shows teachers the passages supporting each proposal. The implementation includes the alignment code and the teacher review interface.
 
 This repository contains the [evaluation data and scripts](#study-data-and-methods) for *Which Competencies Does a Learning Resource Address? Combining Retrieval and Large Language Models to Tag Course Content*. We examine how competency selection affects which resources teachers can find under each learning objective.
 
@@ -57,4 +57,4 @@ The course materials informed retrieval development. Within 24 of 26 courses the
 
 The model receives the five highest-ranked candidates and may abstain or propose up to three links. The original validator checks the candidate IDs and verbatim quotations. This package scores the recorded outputs. It makes no new model requests.
 
-The [university corpus](https://github.com/lengocluyen/competency-tagging/tree/ac08c5ab1b3ffcd00c7a445c24d1b2eace568023) supplies the course passages and reference labels. For reproducibility, we used [this version of Wail Ouaret's implementation](https://github.com/WailOuaret/moodle-competency-alignment-mvp/tree/a215426597790441aeb40490ee356550b347ed7f) for the competency profiles, prompts, validation logic and pilot data. The [earlier AIED 2026 study](https://doi.org/10.1007/978-3-032-29744-0_41) describes the underlying alignment approach.
+The [university corpus](https://github.com/lengocluyen/competency-tagging/tree/ac08c5ab1b3ffcd00c7a445c24d1b2eace568023) supplies the course passages and reference labels. The [version of AARECO used in the experiments](https://github.com/WailOuaret/moodle-competency-alignment-mvp/tree/a215426597790441aeb40490ee356550b347ed7f) provides the competency profiles, prompts, validation logic and pilot data. The [earlier AIED 2026 study](https://doi.org/10.1007/978-3-032-29744-0_41) describes the underlying alignment approach.
